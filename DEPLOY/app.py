@@ -18,7 +18,33 @@ def muat_model():
 
 model, kolom_fitur = muat_model()
 
-st.title("💳 Prediksi Risiko Gagal Bayar Kredit")
+# Pilihan ditampilkan dalam Inggris + Indonesia. Nilai di sebelah kiri (kunci)
+# tetap memakai istilah Inggris karena itulah yang dipelajari model.
+PILIHAN_RUMAH = {
+    "RENT": "RENT (Sewa / kontrak)",
+    "OWN": "OWN (Milik sendiri)",
+    "MORTGAGE": "MORTGAGE (Rumah masih dicicil / KPR)",
+    "OTHER": "OTHER (Lainnya)",
+}
+PILIHAN_TUJUAN = {
+    "EDUCATION": "EDUCATION (Pendidikan)",
+    "MEDICAL": "MEDICAL (Kesehatan / biaya medis)",
+    "VENTURE": "VENTURE (Modal usaha)",
+    "PERSONAL": "PERSONAL (Keperluan pribadi)",
+    "HOMEIMPROVEMENT": "HOMEIMPROVEMENT (Renovasi rumah)",
+    "DEBTCONSOLIDATION": "DEBTCONSOLIDATION (Penggabungan / pelunasan utang)",
+}
+PILIHAN_GRADE = {
+    "A": "A (Terbaik)",
+    "B": "B (Baik)",
+    "C": "C (Cukup)",
+    "D": "D (Kurang)",
+    "E": "E (Buruk)",
+    "F": "F (Sangat buruk)",
+    "G": "G (Terburuk)",
+}
+
+st.title("💳==== Prediksi Risiko Gagal Bayar Kredit==== 💳")
 st.write(
     "Masukkan data calon peminjam, lalu model (XGBoost) akan menghitung "
     "**skor risiko gagal bayar**. Aplikasi ini dibuat untuk keperluan pembelajaran "
@@ -30,21 +56,38 @@ with st.form("form_peminjam"):
     c1, c2 = st.columns(2)
     usia = c1.number_input("Usia (tahun)", min_value=18, max_value=100, value=28)
     pendapatan = c2.number_input("Pendapatan tahunan", min_value=1000, value=55000, step=1000)
-    rumah = c1.selectbox("Status kepemilikan rumah", ["RENT", "OWN", "MORTGAGE", "OTHER"])
+    rumah = c1.selectbox(
+        "Status kepemilikan rumah",
+        list(PILIHAN_RUMAH.keys()),
+        format_func=lambda k: PILIHAN_RUMAH[k],
+        help="Status tempat tinggal peminjam saat ini.",
+    )
     masa_kerja = c2.number_input("Masa kerja (tahun)", min_value=0.0, max_value=60.0, value=4.0, step=1.0)
-    riwayat_default = c1.selectbox("Pernah gagal bayar sebelumnya?", ["Tidak", "Ya"])
+    riwayat_default = c1.selectbox("Pernah gagal bayar sebelumnya?", ["Tidak", "Ya"], help="Riwayat gagal bayar pada catatan kredit peminjam.")
     lama_kredit = c2.number_input("Lama riwayat kredit (tahun)", min_value=0, max_value=60, value=4)
 
     st.subheader("Data pinjaman")
     c3, c4 = st.columns(2)
     tujuan = c3.selectbox(
         "Tujuan pinjaman",
-        ["EDUCATION", "MEDICAL", "VENTURE", "PERSONAL", "HOMEIMPROVEMENT", "DEBTCONSOLIDATION"],
+        list(PILIHAN_TUJUAN.keys()),
+        format_func=lambda k: PILIHAN_TUJUAN[k],
+        help="Keperluan utama pengajuan pinjaman.",
     )
-    grade = c4.selectbox("Grade pinjaman (A = terbaik, G = terburuk)", list("ABCDEFG"), index=1)
+    grade = c4.selectbox(
+        "Grade pinjaman",
+        list(PILIHAN_GRADE.keys()),
+        index=1,
+        format_func=lambda k: PILIHAN_GRADE[k],
+        help="Peringkat pinjaman dari pemberi pinjaman. A = risiko terendah, G = risiko tertinggi.",
+    )
     jumlah = c3.number_input("Jumlah pinjaman", min_value=500, value=8000, step=500)
     bunga = c4.number_input("Suku bunga (%)", min_value=1.0, max_value=40.0, value=11.0, step=0.5)
 
+    st.caption(
+        "Nominal uang mengikuti satuan pada dataset (dataset tidak menyebutkan mata uangnya), "
+        "jadi isi dengan angka yang sebanding."
+    )
     kirim = st.form_submit_button("Hitung risiko")
 
 if kirim:
