@@ -55,7 +55,7 @@ with st.form("form_peminjam"):
     st.subheader("Data peminjam")
     c1, c2 = st.columns(2)
     usia = c1.number_input("Usia (tahun)", min_value=18, max_value=100, value=28)
-    pendapatan = c2.number_input("Pendapatan tahunan", min_value=1000, value=55000, step=1000)
+    pendapatan = c2.number_input("Pendapatan tahunan (dalam US Dollar)", min_value=1000, value=55000, step=1000)
     rumah = c1.selectbox(
         "Status kepemilikan rumah",
         list(PILIHAN_RUMAH.keys()),
