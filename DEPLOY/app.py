@@ -44,7 +44,7 @@ PILIHAN_GRADE = {
     "G": "G (Terburuk)",
 }
 
-st.title("💳==== Prediksi Risiko Gagal Bayar Kredit==== 💳")
+st.title("💳 Prediksi Risiko Gagal Bayar Kredit")
 st.write(
     "Masukkan data calon peminjam, lalu model (XGBoost) akan menghitung "
     "**skor risiko gagal bayar**. Aplikasi ini dibuat untuk keperluan pembelajaran "
