@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import joblib
 import pandas as pd
 import streamlit as st
@@ -7,8 +9,10 @@ st.set_page_config(page_title="Prediksi Risiko Kredit", page_icon="💳", layout
 
 @st.cache_resource
 def muat_model():
-    model = joblib.load("model_risiko_kredit.joblib")
-    kolom = joblib.load("kolom_fitur.joblib")
+    # Path dihitung dari lokasi app.py, jadi tetap benar walau app.py ada di subfolder
+    folder = Path(__file__).parent
+    model = joblib.load(folder / "model_risiko_kredit.joblib")
+    kolom = joblib.load(folder / "kolom_fitur.joblib")
     return model, kolom
 
 
